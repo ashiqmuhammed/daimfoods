@@ -194,6 +194,19 @@ function applyDFLang(lang) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Brand-specific initial-visit loader (skipped on internal page navigation)
+  if (!sessionStorage.getItem('df_loader_seen') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sessionStorage.setItem('df_loader_seen', '1');
+    const loader = document.createElement('div');
+    loader.className = 'brand-loader';
+    loader.setAttribute('aria-hidden', 'true');
+    loader.innerHTML = '<img src="assets/images/daimfoods-seal-clean.png" alt="Daim Foods"><div class="brand-loader-track"><div class="brand-loader-bar"></div></div>';
+    document.body.prepend(loader);
+    const dismiss = () => { loader.classList.add('hidden'); setTimeout(() => loader.remove(), 460); };
+    if (document.readyState === 'complete') setTimeout(dismiss, 280);
+    else { window.addEventListener('load', () => setTimeout(dismiss, 280), { once: true }); setTimeout(dismiss, 850); }
+  }
+
   applyDFLang(localStorage.getItem('df_lang') || 'en');
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyDFLang(btn.dataset.lang));
@@ -232,12 +245,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (p) typeSel.value = p;
   }
 
+  // WhatsApp submission handler (set DAIM_WHATSAPP_NUMBER to digits only, e.g. '9665XXXXXXXX')
+  const DAIM_WHATSAPP_NUMBER = '';
   const form = document.getElementById('dfContactForm');
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      const typeEl = document.getElementById('dfType');
+      const typeText = typeEl ? typeEl.options[typeEl.selectedIndex].text : '';
+      const name = document.getElementById('dfName').value.trim();
+      const comp = document.getElementById('dfComp').value.trim();
+      const city = document.getElementById('dfCity').value.trim();
+      const email = document.getElementById('dfEmail').value.trim();
+      const msg = document.getElementById('dfMsg').value.trim();
+      const text = lang === 'ar'
+        ? `*دائم فودز — استفسار جديد*\nالنوع: ${typeText}\nالاسم: ${name}\nالشركة/المتجر: ${comp || '-'}\nالمدينة: ${city}\nالبريد: ${email}\nالتفاصيل: ${msg}`
+        : `*Daim Foods — New Inquiry*\nType: ${typeText}\nName: ${name}\nCompany/Store: ${comp || '-'}\nCity: ${city}\nEmail: ${email}\nMessage: ${msg}`;
       const ok = document.getElementById('formSuccess');
-      if (ok) ok.style.display = 'block';
+      if (DAIM_WHATSAPP_NUMBER) {
+        window.open(`https://wa.me/${DAIM_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        if (ok) { ok.textContent = lang === 'ar' ? 'تم تجهيز رسالتك وفتح واتساب لإرسالها مباشرة.' : 'Opening WhatsApp with your inquiry details pre-filled.'; ok.style.display = 'block'; }
+      } else if (ok) {
+        ok.textContent = lang === 'ar' ? 'الرسالة جاهزة للإرسال عبر واتساب — يرجى تزويدنا برقم واتساب دائم فودز الرسمي لتفعيله.' : 'WhatsApp message ready — add the official Daim Foods WhatsApp number in DAIM_WHATSAPP_NUMBER to enable direct send.';
+        ok.style.display = 'block';
+      }
       form.reset();
     });
   }

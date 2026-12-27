@@ -20,13 +20,16 @@
   <meta property="og:image" content="https://daimfoods.com/assets/images/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://daimfoods.com/assets/images/og-preview.jpg">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.2.0">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link"><img src="assets/images/daimfoods-logo.png" alt="Daim Foods"><span class="brand-name" data-i18n="brand_name">Daim Foods</span></a>
+      <a href="index.html" class="brand-link"><img src="assets/images/daimfoods-seal-clean.png" alt="Daim Foods"><span class="brand-name" data-i18n="brand_name">Daim Foods</span></a>
       <nav class="nav-desktop"><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a><a href="about.html" class="nav-link" data-i18n="nav_about">About</a><a href="products.html" class="nav-link" data-i18n="nav_products">Products</a><a href="contact.html" class="nav-link active" data-i18n="nav_contact">Contact &amp; Wholesale</a></nav>
       <div class="header-actions"><div class="lang-toggle"><button type="button" class="lang-btn active" data-lang="en">EN</button><button type="button" class="lang-btn" data-lang="ar">AR</button></div><button type="button" class="mobile-menu-btn" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
     </div>
@@ -55,15 +58,22 @@
         </div>
 
         <div class="reveal" style="display:flex;flex-direction:column;gap:20px">
-          <div id="rvc-corporate" class="rvc-integrated-box">
-            <div style="display:inline-flex;background:#fff;padding:10px 14px;border-radius:10px"><img src="assets/images/riverstone-logo-emblem.png" alt="RiverStone Ventures Company" style="height:42px;width:auto;object-fit:contain;display:block"></div>
-            <div style="margin-top:10px;font-size:12px;font-weight:700;color:#e3987e;text-transform:uppercase;letter-spacing:.06em" data-i18n="rvc_badge">Integrated Group Office</div>
-            <h3 data-i18n="rvc_title">RiverStone Ventures Co. — Group &amp; Corporate Inquiries</h3>
-            <p data-i18n="rvc_p">Daim Foods is marketed by RiverStone Ventures Company. For holding-group partnerships, investment, or corporate inquiries, please contact the group office directly here:</p>
-            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;font-size:15px"><strong data-i18n="rvc_loc">Jeddah, Saudi Arabia</strong><a href="mailto:inquiry@riverstonev.com" dir="ltr" style="color:#f4df9a;font-weight:700">inquiry@riverstonev.com</a></div>
-            <a href="https://riverstone-ventures.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" data-i18n="rvc_link">Visit RiverStone Ventures Website</a>
+          <div class="form-card" style="background:#f6f2e4">
+            <span class="eyebrow" data-i18n="ch_eyebrow">Wholesale Distribution</span>
+            <h3 style="color:#0e5c3a;margin:8px 0 10px;font-size:21px" data-i18n="ch_h2">Operating from Jeddah across the Western Region and Saudi Arabia</h3>
+            <p style="margin:0 0 16px;color:#4a5347;font-size:14.5px" data-i18n="ch_sub">Wholesale &amp; retail supply across the Kingdom.</p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:13.5px;font-weight:700;color:#0e5c3a">
+              <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #e6e0cc" data-i18n="c1">Grocery Shops</div>
+              <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #e6e0cc" data-i18n="c2">Restaurants &amp; Catering</div>
+              <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #e6e0cc" data-i18n="c3">Supermarket Chains</div>
+              <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #e6e0cc" data-i18n="c4">HORECA &amp; Commercial Kitchens</div>
+            </div>
           </div>
-          <div class="form-card" style="background:#f6f2e4"><strong style="display:block;color:#0e5c3a;margin-bottom:8px" data-i18n="ch_eyebrow">Wholesale Distribution</strong><p style="margin:0;color:#4a5347;font-size:14.5px" data-i18n="ch_h2">Operating from Jeddah across the Western Region and Saudi Arabia</p></div>
+          <div class="form-card" style="background:#0e5c3a;color:#fff;border:none">
+            <span class="saudi-badge" style="margin-bottom:10px"><span class="dot"></span><span data-i18n="hero_badge">Saudi Made Ã¢â‚¬Â¢ Made in Saudi Arabia</span></span>
+            <h3 style="margin:6px 0 8px;color:#fff;font-size:19px" data-i18n="ab_h1">DÃƒÂ¡im... With You Every Day</h3>
+            <p style="margin:0;color:#dce8de;font-size:14px" data-i18n="wa_card_note">Submit the form to send your exact inquiry details directly to our WhatsApp desk.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -71,13 +81,13 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-col"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><img src="assets/images/daimfoods-logo.png" alt="Daim Foods" style="height:44px;width:44px;border-radius:50%"><strong style="color:#fff;font-size:18px" data-i18n="brand_name">Daim Foods</strong></div><p data-i18n="ft_desc">Dáim... With You Every Day. Quality foods &amp; beverages proudly made in Saudi Arabia and marketed by RiverStone Ventures Company.</p></div>
+      <div class="footer-col"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><img src="assets/images/daimfoods-seal-clean.png" alt="Daim Foods" style="height:52px;width:auto;object-fit:contain"><strong style="color:#fff;font-size:18px" data-i18n="brand_name">Daim Foods</strong></div><p data-i18n="ft_desc">DÃƒÆ’Ã‚Â¡im... With You Every Day. Quality foods &amp; beverages proudly made in Saudi Arabia and marketed by RiverStone Ventures Company.</p></div>
       <div class="footer-col"><h4 data-i18n="ft_links">Quick Links</h4><a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About</a><a href="products.html" data-i18n="nav_products">Products</a><a href="contact.html" data-i18n="nav_contact">Contact &amp; Wholesale</a></div>
       <div class="footer-col"><h4 data-i18n="ft_prod">Products</h4><a href="products.html" data-i18n="p1_t">Tortilla Wraps</a><a href="products.html" data-i18n="p2_t">Energy Drinks</a><a href="products.html" data-i18n="p3_t">Natural Fruit Juices</a><a href="products.html" data-i18n="p4_t">Spices &amp; Seasonings</a></div>
-      <div class="footer-col"><h4 data-i18n="ft_mkt">Group Companies</h4><a href="https://riverstone-ventures.com" target="_blank" rel="noopener">RiverStone Ventures</a><a href="https://brandingbross.com" target="_blank" rel="noopener">BrandingBross</a><a href="https://fortibros.com" target="_blank" rel="noopener">FortiBros International</a><a href="contact.html#rvc-corporate" data-i18n="rvc_badge">Integrated Group Office</a></div>
+      <div class="footer-col"><h4 data-i18n="ft_mkt">Group Companies</h4><a href="https://riverstone-ventures.com" target="_blank" rel="noopener">RiverStone Ventures</a><a href="https://brandingbross.com" target="_blank" rel="noopener">BrandingBross</a><a href="https://fortibros.com" target="_blank" rel="noopener">FortiBros International</a></div>
     </div>
-    <div class="container footer-bottom"><span data-i18n="ft_copy">&copy; Daim Foods — Marketed by RiverStone Ventures Company</span><span style="color:#c8a13a;font-weight:700" data-i18n="ft_badge">Saudi Made</span></div>
+    <div class="container footer-bottom"><span data-i18n="ft_copy">&copy; Daim Foods ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Marketed by RiverStone Ventures Company</span><span style="color:#c8a13a;font-weight:700" data-i18n="ft_badge">Saudi Made</span></div>
   </footer>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=1.2.0" defer></script>
 </body>
 </html>
